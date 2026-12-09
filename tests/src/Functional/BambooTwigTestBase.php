@@ -124,7 +124,7 @@ abstract class BambooTwigTestBase extends BrowserTestBase {
       'node',
       'article',
       'field_tags',
-      NULL,
+      'field_tags',
       'taxonomy_term',
       'default',
       ['target_bundles' => ['tags' => 'tags']],

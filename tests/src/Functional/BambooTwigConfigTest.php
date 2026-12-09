@@ -83,7 +83,7 @@ class BambooTwigConfigTest extends BambooTwigTestBase {
     $this->drupalGet('/bamboo-twig-config');
 
     $this->assertSession()->elementExists('css', '.test-configs div.config-state');
-    $this->assertSession()->elementContains('css', '.test-configs div.config-state', $now);
+    $this->assertSession()->elementContains('css', '.test-configs div.config-state', (string) $now);
   }
 
 }

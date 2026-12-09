@@ -59,7 +59,7 @@ class BambooTwigCacheableTest extends BambooTwigTestBase {
     $this->drupalGet('/bamboo-twig-cacheable');
 
     $this->assertSession()->elementExists('css', '.test-cacheable div.cacheable-max-age');
-    $this->assertSession()->responseHeaderContains('X-Drupal-Cache-Max-Age', 12);
+    $this->assertSession()->responseHeaderContains('X-Drupal-Cache-Max-Age', '12');
   }
 
 }

@@ -92,7 +92,7 @@ class TwigDate extends AbstractExtension {
     }
 
     if ($humanize && $duration) {
-      return $this->humanize($count, $diff->invert, $duration);
+      return $this->humanize($count, (bool) $diff->invert, $duration);
     }
 
     return $diff->invert ? $count : $count * -1;

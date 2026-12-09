@@ -185,7 +185,7 @@ class Render extends TwigExtensionBase {
   /**
    * Returns the render array for an image style.
    *
-   * @param int $id
+   * @param int|string $id
    *   The image File ID of the entity to render.
    * @param string $style
    *   The image style.
