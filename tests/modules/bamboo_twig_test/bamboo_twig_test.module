@@ -14,6 +14,6 @@ use Drupal\bamboo_twig_test\Hook\BambooTwigTestThemeHook;
  * Legacy shim for Drupal < 11.1, see BambooTwigTestThemeHook.
  */
 #[LegacyHook]
-function bamboo_twig_test_theme($existing, $type, $theme, $path) {
+function bamboo_twig_test_theme() {
   return \Drupal::service(BambooTwigTestThemeHook::class)();
 }

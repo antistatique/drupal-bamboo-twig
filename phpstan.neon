@@ -2,7 +2,7 @@ includes:
   - phar://phpstan.phar/conf/bleedingEdge.neon
 
 parameters:
-  level: 3
+  level: 4
   reportUnmatchedIgnoredErrors: true
   ignoreErrors:
     # new static() is a best practice in Drupal, so we cannot fix that.
@@ -12,3 +12,9 @@ parameters:
     -
       identifier: arguments.count
       path: bamboo_twig_loader/src/TwigExtension/Render.php
+    # Cache tags lookup metric is only available since Drupal 11.2, the check
+    # is always true on Drupal 11.2+ but not on the previous major.
+    -
+      identifier: function.alreadyNarrowedType
+      path: tests/src/FunctionalJavascript/BambooTwigLoader/CachePerformanceTest.php
+      reportUnmatched: false

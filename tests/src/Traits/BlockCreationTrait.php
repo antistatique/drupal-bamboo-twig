@@ -62,7 +62,7 @@ trait BlockCreationTrait {
       'type' => $bundle,
       'langcode' => 'en',
     ]);
-    if ($block_content && $save === TRUE) {
+    if ($save === TRUE) {
       $block_content->save();
     }
     return $block_content;
