@@ -9,7 +9,7 @@ use Twig\Extension\AbstractExtension;
 /**
  * Provides a Twig Extension Lazy Service Injection.
  *
- * @SuppressWarnings(PHPMD.CouplingBetweenObjects)
+ * @SuppressWarnings("PHPMD.CouplingBetweenObjects")
  */
 class TwigExtensionBase extends AbstractExtension {
 
@@ -114,7 +114,7 @@ class TwigExtensionBase extends AbstractExtension {
   /**
    * The state storage service.
    *
-   * @return \\Drupal\Core\State\StateInterface
+   * @return \Drupal\Core\State\StateInterface
    *   Return the state storage service.
    */
   protected function getStateFactory() {

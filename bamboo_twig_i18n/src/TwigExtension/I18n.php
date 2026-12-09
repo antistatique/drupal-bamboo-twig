@@ -55,7 +55,7 @@ class I18n extends TwigExtensionBase {
    *
    * @param \Drupal\Core\Template\TwigEnvironment $env
    *   A Twig_Environment instance.
-   * @param int|string|DateTime $date
+   * @param int|string|\DateTime $date
    *   A string, integer timestamp or DateTime object to convert.
    * @param string $type
    *   (optional) The format to use, one of:

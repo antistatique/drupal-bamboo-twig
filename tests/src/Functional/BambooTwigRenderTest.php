@@ -557,7 +557,7 @@ class BambooTwigRenderTest extends BambooTwigTestBase {
    *   File object.
    */
   protected function createFile() {
-    /** @var \Drupal\Component\PhpStorage\FileStorage $file_storage */
+    /** @var \Drupal\file\FileStorageInterface $file_storage */
     $file_storage = $this->container->get('entity_type.manager')->getStorage('file');
     /** @var \Drupal\Core\File\FileSystemInterface $file_system */
     $file_system = $this->container->get('file_system');

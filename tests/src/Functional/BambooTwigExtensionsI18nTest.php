@@ -45,7 +45,6 @@ class BambooTwigExtensionsI18nTest extends BambooTwigTestBase {
 
     parent::setUp();
 
-    /** @var \Drupal\Core\Entity\EntityTypeManager $entityTypeManager */
     $this->entityTypeManager = $this->container->get('entity_type.manager');
 
     $this->setUpLanguages();

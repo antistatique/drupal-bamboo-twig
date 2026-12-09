@@ -63,7 +63,6 @@ class EntityBlockTest extends KernelTestBase {
 
     $this->createBlockContentType('basic');
 
-    /** @var \Drupal\bamboo_twig_loader\TwigExtension\Loader $loaderExtension */
     $this->loaderExtension = $this->container->get('bamboo_twig_loader.twig.loader');
   }
 

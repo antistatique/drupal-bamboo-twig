@@ -57,7 +57,6 @@ class PluginBlockTest extends KernelTestBase {
   protected function setUp(): void {
     parent::setUp();
 
-    /** @var \Drupal\bamboo_twig_loader\TwigExtension\Render $renderExtension */
     $this->renderExtension = $this->container->get('bamboo_twig_loader.twig.render');
 
     $this->renderer = $this->container->get('renderer');

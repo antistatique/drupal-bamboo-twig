@@ -60,7 +60,6 @@ abstract class BambooTwigTestBase extends BrowserTestBase {
 
     parent::setUp();
 
-    /** @var \Drupal\Core\Entity\EntityTypeManager $entityTypeManager */
     $this->entityTypeManager = $this->container->get('entity_type.manager');
   }
 
@@ -310,7 +309,7 @@ abstract class BambooTwigTestBase extends BrowserTestBase {
    * @param string $css_selector
    *   The CSS selector identifying the element to check.
    *
-   * @throws Behat\Mink\Exception\ElementHtmlException
+   * @throws \Behat\Mink\Exception\ElementHtmlException
    *   When the condition is not fulfilled.
    */
   public function assertElementEmpty($css_selector) {
@@ -335,7 +334,7 @@ abstract class BambooTwigTestBase extends BrowserTestBase {
    * @param string $locator
    *   Container that must have $css_selector.
    *
-   * @throws Behat\Mink\Exception\ExpectationException
+   * @throws \Behat\Mink\Exception\ExpectationException
    *   When the condition is not fulfilled.
    *
    * @see \Behat\Mink\WebAssert::elementsCount
