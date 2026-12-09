@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs(gitlab-ci): refresh outdated Drupal versions in comments
 - refactor: convert the test module hook_theme to an invokable OOP hook class
 - refactor: convert hook_help to an invokable OOP hook class
+- ci(phpstan): report unmatched ignored errors
 
 ### Removed
 - refactor: remove the deprecated `twig_date_converter()` fallbacks
