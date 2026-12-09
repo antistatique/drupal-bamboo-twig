@@ -41,6 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - fix: add array return types to Twig extensions
 - fix: replace the deprecated views_embed_view()
 - test: adapt the user render and asset budgets to Drupal 11.5
+- fix: return FALSE from `bamboo_has_*` functions for unknown users
 
 ### Added
 - feat: add Gander performance tests for bamboo_load_entity

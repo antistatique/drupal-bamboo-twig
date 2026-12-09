@@ -49,7 +49,7 @@ class Security extends TwigExtensionBase {
 
     // If given user do not exists or is anonymous - don't go further.
     if (!$account || $account->isAnonymous()) {
-      return NULL;
+      return FALSE;
     }
     return $account->hasPermission($permission);
   }
@@ -78,7 +78,7 @@ class Security extends TwigExtensionBase {
 
     // If given user do not exists or is anonymous - don't go further.
     if (!$account || $account->isAnonymous()) {
-      return NULL;
+      return FALSE;
     }
 
     // Sanitize the conjunction to AND / OR values.
@@ -124,7 +124,7 @@ class Security extends TwigExtensionBase {
 
     // If given user do not exists or is anonymous - don't go further.
     if (!$account || $account->isAnonymous()) {
-      return NULL;
+      return FALSE;
     }
     return $account->hasRole($role);
   }
@@ -152,7 +152,7 @@ class Security extends TwigExtensionBase {
 
     // If given user do not exists or is anonymous - don't go further.
     if (!$account || $account->isAnonymous()) {
-      return NULL;
+      return FALSE;
     }
 
     // Sanitize the conjunction to AND / OR values.
