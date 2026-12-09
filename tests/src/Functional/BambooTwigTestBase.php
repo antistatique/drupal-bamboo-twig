@@ -96,7 +96,7 @@ abstract class BambooTwigTestBase extends BrowserTestBase {
     // Make this change a new revision.
     $page->setNewRevision();
     $page->set('title', 'Revised Page N°7');
-    $page->revision_log = 'Created revision for Node 7';
+    $page->setRevisionLogMessage('Created revision for Node 7');
     $page->isDefaultRevision(FALSE);
     $page->setRevisionUserId(1);
     $page->save();
@@ -159,7 +159,7 @@ abstract class BambooTwigTestBase extends BrowserTestBase {
     ]);
     $article->save();
     $article_translation = $article->addTranslation('fr', $article->toArray());
-    $article_translation->title = 'Article N°2';
+    $article_translation->set('title', 'Article N°2');
     $article_translation->save();
     $this->articles[] = $article;
 
@@ -170,10 +170,10 @@ abstract class BambooTwigTestBase extends BrowserTestBase {
     ]);
     $article->save();
     $article_translation = $article->addTranslation('fr', $article->toArray());
-    $article_translation->title = 'Article N°3';
+    $article_translation->set('title', 'Article N°3');
     $article_translation->save();
     $article_translation = $article->addTranslation('de', $article->toArray());
-    $article_translation->title = 'Artikel N°3';
+    $article_translation->set('title', 'Artikel N°3');
     $article_translation->save();
     $this->articles[] = $article;
 
@@ -194,7 +194,7 @@ abstract class BambooTwigTestBase extends BrowserTestBase {
     ]);
     $article->save();
     $article_translation = $article->addTranslation('en', $article->toArray());
-    $article_translation->title = 'News N°5';
+    $article_translation->set('title', 'News N°5');
     $article_translation->save();
     $this->articles[] = $article;
 
@@ -210,7 +210,7 @@ abstract class BambooTwigTestBase extends BrowserTestBase {
     // Make this change a new revision.
     $article->setNewRevision();
     $article->set('title', 'Revised News N°6');
-    $article->revision_log = 'Created revision for Node 6';
+    $article->setRevisionLogMessage('Created revision for Node 6');
     $article->isDefaultRevision(FALSE);
     $article->setRevisionUserId(1);
     $article->save();
@@ -251,7 +251,7 @@ abstract class BambooTwigTestBase extends BrowserTestBase {
     ]);
     $tag->save();
     $tag_translation = $tag->addTranslation('fr', $tag->toArray());
-    $tag_translation->name = 'Mot clé N°2';
+    $tag_translation->set('name', 'Mot clé N°2');
     $tag_translation->save();
     $this->tags[] = $tag;
 
@@ -261,10 +261,10 @@ abstract class BambooTwigTestBase extends BrowserTestBase {
     ]);
     $tag->save();
     $tag_translation = $tag->addTranslation('fr', $tag->toArray());
-    $tag_translation->name = 'Mot clé N°3';
+    $tag_translation->set('name', 'Mot clé N°3');
     $tag_translation->save();
     $tag_translation = $tag->addTranslation('de', $tag->toArray());
-    $tag_translation->name = 'Stichworte N°3';
+    $tag_translation->set('name', 'Stichworte N°3');
     $tag_translation->save();
     $this->tags[] = $tag;
 
@@ -283,7 +283,7 @@ abstract class BambooTwigTestBase extends BrowserTestBase {
     ]);
     $tag->save();
     $tag_translation = $tag->addTranslation('en', $tag->toArray());
-    $tag_translation->name = 'Tag N°5';
+    $tag_translation->set('name', 'Tag N°5');
     $tag_translation->save();
     $this->tags[] = $tag;
 
@@ -296,7 +296,7 @@ abstract class BambooTwigTestBase extends BrowserTestBase {
     // Make this change a new revision.
     $tag->setNewRevision();
     $tag->set('name', 'Revised Tag N°6');
-    $tag->revision_log = 'Created revision for Term 6';
+    $tag->setRevisionLogMessage('Created revision for Term 6');
     $tag->isDefaultRevision(FALSE);
     $tag->setRevisionUserId(1);
     $tag->save();

@@ -101,8 +101,8 @@ class ImageTest extends KernelTestBase {
   /**
    * Creates and gets test image Media.
    *
-   * @return \Drupal\file\FileInterface
-   *   File object.
+   * @return \Drupal\media\MediaInterface
+   *   Media object.
    */
   protected function createMedia() {
     $file = $this->createFile();

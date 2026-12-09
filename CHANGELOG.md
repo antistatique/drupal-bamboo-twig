@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - refactor: convert hook_help to an invokable OOP hook class
 - ci(phpstan): report unmatched ignored errors
 - ci(phpstan): raise the analysis level to 2
+- ci(phpstan): raise the analysis level to 3
 
 ### Removed
 - test: remove the `EntityReferenceTestTrait` alias for Drupal < 10.2

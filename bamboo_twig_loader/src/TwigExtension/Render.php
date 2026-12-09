@@ -192,7 +192,7 @@ class Render extends TwigExtensionBase {
    * @param string|null $alt
    *   An optional image alternative text to be used.
    *
-   * @return string
+   * @return array|null
    *   A render array for the image style or NULL if the image does not exist.
    */
   public function renderImage($id, $style, $alt = NULL) {
