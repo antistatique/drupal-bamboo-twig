@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 - refactor: remove the deprecated `twig_date_converter()` fallbacks
 - ci: remove PhpDeprecationDetector (phpdd) job, tool and docs
+- ci: remove the abandoned PHP Copy/Paste Detector (phpcpd)
 
 ### Fixed
 - fix(ci): enable all submodules before running Upgrade Status

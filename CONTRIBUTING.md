@@ -68,7 +68,6 @@ During Docker build, the following Static Analyzers will be installed on the Doc
 The following Analyzer will be downloaded & installed as PHAR:
 
 - `phpmd/phpmd`
-- `sebastian/phpcpd`
 
 ### Command Line Usage
 
@@ -104,16 +103,6 @@ Detect overcomplicated expressions & Unused parameters, methods, properties.
   ```
   $ docker compose exec drupal phpmd analyze ./web/modules/contrib/bamboo_twig/ --ruleset ./phpmd.xml \
   --suffixes php,module,inc,install,test,profile,theme,css,info,txt --exclude *Test.php,*vendor/*
-  ```
-
-#### Running PHP Copy/Paste Detector
-
-https://github.com/sebastianbergmann/phpcpd
-
-`phpcpd` is a Copy/Paste Detector (CPD) for PHP code.
-
-  ```
-  $ docker compose exec drupal phpcpd ./web/modules/contrib/bamboo_twig/src --suffix .php --suffix .module --suffix .inc --suffix .install --suffix .test --suffix .profile --suffix .theme --suffix .css --suffix .info --suffix .txt --exclude *.md --exclude *.info.yml --exclude tests --exclude vendor/
   ```
 
 ### Enforce code standards with git hooks
