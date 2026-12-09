@@ -4,6 +4,7 @@ namespace Drupal\bamboo_twig_loader\TwigExtension;
 
 use Drupal\bamboo_twig\TwigExtension\TwigExtensionBase;
 use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Entity\FieldableEntityInterface;
 use Drupal\Core\Entity\RevisionableStorageInterface;
 use Twig\TwigFunction;
 
@@ -128,7 +129,8 @@ class Loader extends TwigExtensionBase {
 
     $entity = $this->loadEntity($entity_type, $id, $langcode);
 
-    if (!$entity) {
+    // Only fieldable entities (eg. not config entities) have fields.
+    if (!$entity instanceof FieldableEntityInterface) {
       return NULL;
     }
 

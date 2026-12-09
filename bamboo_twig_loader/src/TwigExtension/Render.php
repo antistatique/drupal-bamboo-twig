@@ -6,9 +6,11 @@ use Drupal\bamboo_twig\TwigExtension\TwigExtensionBase;
 use Drupal\Core\Block\TitleBlockPluginInterface;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Entity\FieldableEntityInterface;
 use Drupal\Core\Entity\RevisionableStorageInterface;
 use Drupal\Core\Plugin\ContextAwarePluginInterface;
 use Drupal\Core\Routing\RouteObjectInterface;
+use Drupal\Core\TypedData\TranslatableInterface;
 use Twig\TwigFunction;
 
 /**
@@ -348,7 +350,8 @@ class Render extends TwigExtensionBase {
         $this->getEntityTypeManager()->getStorage($entity_type)->load($id) :
         $this->getCurrentRouteMatch()->getParameter($entity_type);
 
-    if (!$entity instanceof EntityInterface) {
+    // Only fieldable entities (eg. not config entities) have fields.
+    if (!$entity instanceof FieldableEntityInterface) {
       return NULL;
     }
 
@@ -362,7 +365,7 @@ class Render extends TwigExtensionBase {
       return NULL;
     }
 
-    if ($langcode && $entity->hasTranslation($langcode)) {
+    if ($langcode && $entity instanceof TranslatableInterface && $entity->hasTranslation($langcode)) {
       $entity = $entity->getTranslation($langcode);
     }
 
