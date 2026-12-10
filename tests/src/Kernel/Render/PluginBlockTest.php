@@ -48,6 +48,7 @@ class PluginBlockTest extends KernelTestBase {
     'block_test',
     'bamboo_twig',
     'bamboo_twig_loader',
+    'bamboo_twig_test',
   ];
 
   /**
@@ -128,6 +129,49 @@ HTML;
     $this->assertInstanceOf(Markup::class, $markup);
     $expected = "<div>\n  \n    \n      foo\n  </div>\n";
     $this->assertSame($expected, $markup->__toString());
+  }
+
+  /**
+   * Cover {{ bamboo_render_block('test_block_instantiation', {...}) }}.
+   *
+   * The params are the block plugin configuration.
+   */
+  public function testRenderPluginBlockParamsAsConfiguration() {
+    $params = ['display_message' => 'Lorem ipsum from Twig'];
+
+    // Ensure the default configuration is used without params.
+    $renderer = $this->renderExtension->renderBlock('test_block_instantiation');
+    $this->assertSame('no message set', (string) $this->renderer->renderRoot($renderer));
+
+    // Ensure {{ bamboo_render_block('test_block_instantiation', {...}) }}.
+    $renderer = $this->renderExtension->renderBlock('test_block_instantiation', $params);
+    $this->assertSame('Lorem ipsum from Twig', (string) $this->renderer->renderRoot($renderer));
+
+    // Ensure the same with the block template wrapper.
+    $renderer = $this->renderExtension->renderBlock('test_block_instantiation', $params, TRUE);
+    $this->assertSame('Lorem ipsum from Twig', $renderer['#configuration']['display_message']);
+    $this->assertStringContainsString('Lorem ipsum from Twig', (string) $this->renderer->renderRoot($renderer));
+  }
+
+  /**
+   * Cover {{ bamboo_render_block('bamboo_twig_test_build_params', {...}) }}.
+   *
+   * The params are also given to the block build() method.
+   */
+  public function testRenderPluginBlockParamsAsBuildArgument() {
+    $params = ['message' => 'Dolor sit amet from Twig'];
+
+    // Ensure the block receives no params when none are given.
+    $renderer = $this->renderExtension->renderBlock('bamboo_twig_test_build_params');
+    $this->assertSame('no params received', (string) $this->renderer->renderRoot($renderer));
+
+    // Ensure {{ bamboo_render_block('bamboo_twig_test_build_params', {...}) }}.
+    $renderer = $this->renderExtension->renderBlock('bamboo_twig_test_build_params', $params);
+    $this->assertSame('Dolor sit amet from Twig', (string) $this->renderer->renderRoot($renderer));
+
+    // Ensure the same with the block template wrapper.
+    $renderer = $this->renderExtension->renderBlock('bamboo_twig_test_build_params', $params, TRUE);
+    $this->assertSame('Dolor sit amet from Twig', (string) $this->renderer->renderRoot($renderer['content']));
   }
 
 }
