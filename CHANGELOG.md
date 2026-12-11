@@ -25,6 +25,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ci(phpstan): raise the analysis level to 3
 - ci(phpstan): raise the analysis level to 4
 - ci(phpstan): raise the analysis level to 5
+- ci: test Drupal 11.5 as a stable version
+- build(docker): use Drupal 11.5 as default base image
+- ci: run Upgrade Status on Drupal 11.5
+- ci: run the Gander tests on Drupal 11.5
+- ci(gitlab): always run the next minor Drupal version
+- docs(gitlab-ci): refresh outdated Drupal versions in comments
 
 ### Removed
 - test: remove the `EntityReferenceTestTrait` alias for Drupal < 10.2
