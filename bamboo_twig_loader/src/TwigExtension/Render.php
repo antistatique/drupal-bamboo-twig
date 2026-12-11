@@ -21,7 +21,7 @@ class Render extends TwigExtensionBase {
   /**
    * List of all Twig functions.
    */
-  public function getFunctions() {
+  public function getFunctions(): array {
     return [
       new TwigFunction('bamboo_render_block', $this->renderBlock(...), ['is_safe' => ['html']]),
       new TwigFunction('bamboo_render_form', $this->renderForm(...), ['is_safe' => ['html']]),

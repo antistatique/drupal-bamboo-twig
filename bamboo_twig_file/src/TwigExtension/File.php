@@ -14,7 +14,7 @@ class File extends TwigExtensionBase {
   /**
    * List of all Twig functions.
    */
-  public function getFilters() {
+  public function getFilters(): array {
     return [
       new TwigFilter('bamboo_file_extension_guesser', $this->extensionGuesser(...)),
     ];
@@ -23,7 +23,7 @@ class File extends TwigExtensionBase {
   /**
    * List of all Twig functions.
    */
-  public function getFunctions() {
+  public function getFunctions(): array {
     return [
       new TwigFunction('bamboo_file_url_absolute', $this->urlAbsolute(...)),
     ];

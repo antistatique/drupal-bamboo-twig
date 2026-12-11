@@ -16,7 +16,7 @@ class Loader extends TwigExtensionBase {
   /**
    * {@inheritdoc}
    */
-  public function getFunctions() {
+  public function getFunctions(): array {
     return [
       new TwigFunction('bamboo_load_entity', $this->loadEntity(...)),
       new TwigFunction('bamboo_load_entity_revision', $this->loadEntityRevision(...)),

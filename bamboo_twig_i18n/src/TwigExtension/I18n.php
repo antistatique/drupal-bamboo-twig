@@ -17,7 +17,7 @@ class I18n extends TwigExtensionBase {
   /**
    * List of all Twig functions.
    */
-  public function getFilters() {
+  public function getFilters(): array {
     return [
       new TwigFilter('bamboo_i18n_format_date', $this->formatDate(...), ['needs_environment' => TRUE]),
       new TwigFilter('bamboo_i18n_get_translation', $this->getTranslation(...)),
@@ -27,7 +27,7 @@ class I18n extends TwigExtensionBase {
   /**
    * List of all Twig functions.
    */
-  public function getFunctions() {
+  public function getFunctions(): array {
     return [
       new TwigFunction('bamboo_i18n_current_lang', $this->getCurrentLanguage(...)),
     ];

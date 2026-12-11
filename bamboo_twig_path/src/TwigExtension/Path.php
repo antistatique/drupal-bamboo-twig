@@ -13,7 +13,7 @@ class Path extends TwigExtensionBase {
   /**
    * List of all Twig functions.
    */
-  public function getFunctions() {
+  public function getFunctions(): array {
     return [
       new TwigFunction('bamboo_path_system', $this->getSystemPath(...)),
     ];
