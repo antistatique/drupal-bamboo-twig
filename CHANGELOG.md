@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [6.0.10] - 2026-12-11
 ### Added
 - feat: declare Drupal 12 compatibility in `core_version_requirement`
 - test: cover the `bamboo_render_block()` params given to the block
@@ -54,11 +56,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - feat: add Gander performance tests for bamboo_load_entity
-- feat: add Gander performance tests for bamboo_render_* functions
+- feat: add Gander performance tests for bamboo_render_\* functions
 - feat: add Gander performance tests for bamboo_attach_cacheable_metadata
-- feat: extend Gander performance tests to every bamboo_load_* functions
+- feat: extend Gander performance tests to every bamboo_load_\* functions
 - feat: add Gander performance tests for config, state, settings & security functions
-- feat: add Gander front-end assets performance tests for bamboo_render_* functions
+- feat: add Gander front-end assets performance tests for bamboo_render_\* functions
 - feat: add Gander tests for bamboo_render_image_style preprocess & bamboo_render_form page cacheability
 
 ### Changed
@@ -267,7 +269,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - init module
 - provides some Twig extensions with some useful functions and filters that can improve development experience.
 
-[Unreleased]: https://github.com/antistatique/drupal-bamboo-twig/compare/6.0.9...HEAD
+[Unreleased]: https://github.com/antistatique/drupal-bamboo-twig/compare/6.0.10...HEAD
+[6.0.10]: https://github.com/antistatique/drupal-bamboo-twig/compare/6.0.9...6.0.10
 [6.0.9]: https://github.com/antistatique/drupal-bamboo-twig/compare/6.0.8...6.0.9
 [6.0.8]: https://github.com/antistatique/drupal-bamboo-twig/compare/6.0.7...6.0.8
 [6.0.7]: https://github.com/antistatique/drupal-bamboo-twig/compare/6.0.6...6.0.7
