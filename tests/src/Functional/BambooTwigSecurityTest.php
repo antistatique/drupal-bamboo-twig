@@ -48,7 +48,6 @@ class BambooTwigSecurityTest extends BambooTwigTestBase {
   public function setUp(): void {
     parent::setUp();
 
-    /** @var \Drupal\Core\Entity\EntityTypeManager $entityTypeManager */
     $this->entityTypeManager = $this->container->get('entity_type.manager');
 
     $this->adminUser = $this->drupalCreateUser([

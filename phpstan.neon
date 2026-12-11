@@ -2,8 +2,13 @@ includes:
   - phar://phpstan.phar/conf/bleedingEdge.neon
 
 parameters:
-  level: 1
+  level: 2
   reportUnmatchedIgnoredErrors: true
   ignoreErrors:
     # new static() is a best practice in Drupal, so we cannot fix that.
     - "#^Unsafe usage of new static#"
+    # Blocks may declare build(array $params = []) to receive the Twig params,
+    # see Drupal\Tests\bamboo_twig\Kernel\Render\PluginBlockTest.
+    -
+      identifier: arguments.count
+      path: bamboo_twig_loader/src/TwigExtension/Render.php

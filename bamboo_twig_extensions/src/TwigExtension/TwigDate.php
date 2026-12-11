@@ -49,9 +49,9 @@ class TwigDate extends AbstractExtension {
    *
    * @param \Drupal\Core\Template\TwigEnvironment $env
    *   A Twig_Environment instance.
-   * @param string|DateTime $date
+   * @param string|\DateTime $date
    *   String or DateTime object to convert.
-   * @param string|DateTime $now
+   * @param string|\DateTime $now
    *   String or DateTime object to compare with.
    *   If none given, the current time will be used.
    * @param string $unit

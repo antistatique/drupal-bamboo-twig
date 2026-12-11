@@ -49,7 +49,7 @@ class Loader extends TwigExtensionBase {
    *   (optional) For which language the entity should be rendered, defaults to
    *   the current content language.
    *
-   * @return null|Drupal\Core\Entity\EntityInterface
+   * @return \Drupal\Core\Entity\EntityInterface|null
    *   An entity object for the entity or NULL if the entity does not exist.
    */
   public function loadEntity($entity_type, $id = NULL, $langcode = NULL) {
@@ -118,7 +118,7 @@ class Loader extends TwigExtensionBase {
    * @param string $langcode
    *   (optional) Language code to load translation.
    *
-   * @return null|Drupal\Core\Field\FieldItemListInterface
+   * @return \Drupal\Core\Field\FieldItemListInterface|null
    *   A field object for the entity or NULL if the value does not exist.
    */
   public function loadField($field_name, $entity_type, $id = NULL, $langcode = NULL) {

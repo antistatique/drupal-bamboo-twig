@@ -59,7 +59,6 @@ class ContentBlockTest extends KernelTestBase {
 
     $this->createBlockContentType('basic');
 
-    /** @var \Drupal\bamboo_twig_loader\TwigExtension\Render $renderExtension */
     $this->renderExtension = $this->container->get('bamboo_twig_loader.twig.render');
   }
 

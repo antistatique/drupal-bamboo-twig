@@ -41,7 +41,7 @@ class CachePerformanceTest extends SecurityPerformanceTestBase {
 
     // Once in the static caches, nothing must be fetched again from any cache
     // backend.
-    $this->assertSame($once->getCacheGetCount(), $many->getCacheGetCount(), 'Repeated ' . $this->dataName() . '() must not trigger additional cache gets.');
+    $this->assertSame($once->getCacheGetCount(), $many->getCacheGetCount(), 'Repeated bamboo_has_' . $function . '() must not trigger additional cache gets.');
   }
 
   /**
@@ -55,9 +55,9 @@ class CachePerformanceTest extends SecurityPerformanceTestBase {
 
     $performance_data = $this->collectSecurityPerformanceData($function, 20);
 
-    $this->assertSame(0, $performance_data->getCacheSetCount(), 'A warm ' . $this->dataName() . '() must not write in any cache.');
-    $this->assertSame(0, $performance_data->getCacheDeleteCount(), 'A ' . $this->dataName() . '() must not delete any cache.');
-    $this->assertSame(0, $performance_data->getCacheTagInvalidationCount(), 'A ' . $this->dataName() . '() must not invalidate any cache tags.');
+    $this->assertSame(0, $performance_data->getCacheSetCount(), 'A warm bamboo_has_' . $function . '() must not write in any cache.');
+    $this->assertSame(0, $performance_data->getCacheDeleteCount(), 'A bamboo_has_' . $function . '() must not delete any cache.');
+    $this->assertSame(0, $performance_data->getCacheTagInvalidationCount(), 'A bamboo_has_' . $function . '() must not invalidate any cache tags.');
   }
 
 }

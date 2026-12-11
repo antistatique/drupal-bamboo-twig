@@ -40,7 +40,7 @@ class DatabasePerformanceTest extends ConfigPerformanceTestBase {
 
     // Calling the same function 20 times should cost exactly the same as
     // calling it once, thanks to the static caches.
-    $this->assertSame($once->getQueryCount(), $many->getQueryCount(), 'Repeated ' . $this->dataName() . '() must not trigger additional database queries.');
+    $this->assertSame($once->getQueryCount(), $many->getQueryCount(), 'Repeated bamboo_' . $function . '_get() must not trigger additional database queries.');
   }
 
 }

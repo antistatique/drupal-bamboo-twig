@@ -70,7 +70,6 @@ class ImageTest extends KernelTestBase {
     // Create an image media type for testing the renderer.
     $this->createMediaType('image', ['id' => 'image']);
 
-    /** @var \Drupal\bamboo_twig_loader\TwigExtension\Render $renderExtension */
     $this->renderExtension = $this->container->get('bamboo_twig_loader.twig.render');
 
     $this->renderer = $this->container->get('renderer');
@@ -83,7 +82,7 @@ class ImageTest extends KernelTestBase {
    *   File object.
    */
   protected function createFile() {
-    /** @var \Drupal\Component\PhpStorage\FileStorage $file_storage */
+    /** @var \Drupal\file\FileStorageInterface $file_storage */
     $file_storage = $this->container->get('entity_type.manager')->getStorage('file');
     /** @var \Drupal\Core\File\FileSystemInterface $file_system */
     $file_system = $this->container->get('file_system');
