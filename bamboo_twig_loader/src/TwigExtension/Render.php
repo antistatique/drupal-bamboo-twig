@@ -11,6 +11,7 @@ use Drupal\Core\Entity\RevisionableStorageInterface;
 use Drupal\Core\Plugin\ContextAwarePluginInterface;
 use Drupal\Core\Routing\RouteObjectInterface;
 use Drupal\Core\TypedData\TranslatableInterface;
+use Drupal\views\Views;
 use Twig\TwigFunction;
 
 /**
@@ -32,7 +33,7 @@ class Render extends TwigExtensionBase {
       new TwigFunction('bamboo_render_image', $this->renderImage(...), ['is_safe' => ['html']]),
       new TwigFunction('bamboo_render_image_style', $this->renderImageStyle(...), ['is_safe' => ['html']]),
       new TwigFunction('bamboo_render_menu', $this->renderMenu(...), ['is_safe' => ['html']]),
-      new TwigFunction('bamboo_render_views', 'views_embed_view'),
+      new TwigFunction('bamboo_render_views', $this->renderViews(...)),
     ];
   }
 
@@ -424,6 +425,38 @@ class Render extends TwigExtensionBase {
     $tree = $menuLinkTree->transform($tree, $manipulators);
 
     return $menuLinkTree->build($tree);
+  }
+
+  /**
+   * Returns the render array of a given view display.
+   *
+   * Replaces the deprecated views_embed_view(), as recommended by Drupal core.
+   *
+   * @param string $name
+   *   The name of the view to embed.
+   * @param string $display_id
+   *   (optional) The display id to embed. Defaults to 'default'.
+   * @param mixed ...$args
+   *   (optional) Any additional parameters will be passed as arguments.
+   *
+   * @return array|null
+   *   A render array for the view or NULL if the view does not exist or the
+   *   current user is not allowed to see it.
+   *
+   * @see https://www.drupal.org/node/3572594
+   */
+  public function renderViews($name, $display_id = 'default', ...$args) {
+    $view = Views::getView($name);
+    if (!$view || !$view->access($display_id)) {
+      return NULL;
+    }
+
+    return [
+      '#type' => 'view',
+      '#name' => $name,
+      '#display_id' => $display_id,
+      '#arguments' => $args,
+    ];
   }
 
 }

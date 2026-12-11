@@ -38,6 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - fix(phpcs): remove the stray `>` after the exclude patterns
 - fix: skip non-fieldable entities in `bamboo_*_field` functions
 - fix: add array return types to Twig extensions
+- fix: replace the deprecated views_embed_view()
 
 ### Added
 - feat: add Gander performance tests for bamboo_load_entity
