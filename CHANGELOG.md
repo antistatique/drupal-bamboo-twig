@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ci(phpstan): raise the analysis level to 2
 - ci(phpstan): raise the analysis level to 3
 - ci(phpstan): raise the analysis level to 4
+- ci(phpstan): raise the analysis level to 5
 
 ### Removed
 - test: remove the `EntityReferenceTestTrait` alias for Drupal < 10.2
