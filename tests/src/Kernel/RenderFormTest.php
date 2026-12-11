@@ -33,7 +33,7 @@ class RenderFormTest extends KernelTestBase {
   /**
    * Modules to enable.
    *
-   * @var array
+   * @var string[]
    */
   protected static $modules = [
     'bamboo_twig',

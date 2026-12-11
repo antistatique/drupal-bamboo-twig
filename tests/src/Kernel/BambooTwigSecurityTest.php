@@ -37,7 +37,7 @@ class BambooTwigSecurityTest extends KernelTestBase {
   /**
    * Modules to enable.
    *
-   * @var array
+   * @var string[]
    */
   protected static $modules = [
     'system',
@@ -107,6 +107,16 @@ class BambooTwigSecurityTest extends KernelTestBase {
   public function testHasNotRoles() {
     $result = $this->securityExtension->hasRoles(['administrator'], 'OR', 2);
     $this->assertFalse($result);
+  }
+
+  /**
+   * Tests every bamboo_has_* function returns FALSE for an unknown user.
+   */
+  public function testUnknownUserIsDenied() {
+    $this->assertFalse($this->securityExtension->hasPermission('bypass node access', 999));
+    $this->assertFalse($this->securityExtension->hasPermissions(['bypass node access'], 'OR', 999));
+    $this->assertFalse($this->securityExtension->hasRole('administrator', 999));
+    $this->assertFalse($this->securityExtension->hasRoles(['administrator'], 'OR', 999));
   }
 
   /**

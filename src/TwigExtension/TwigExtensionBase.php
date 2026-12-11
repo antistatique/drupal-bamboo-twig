@@ -144,7 +144,7 @@ class TwigExtensionBase extends AbstractExtension {
   /**
    * Return the block storage.
    *
-   * @return \Drupal\user\UserStorageInterface
+   * @return \Drupal\Core\Config\Entity\ConfigEntityStorageInterface
    *   Return the block storage.
    */
   protected function getBlockStorage() {
@@ -154,7 +154,7 @@ class TwigExtensionBase extends AbstractExtension {
   /**
    * Return the file storage.
    *
-   * @return \Drupal\Component\PhpStorage\FileStorage
+   * @return \Drupal\file\FileStorageInterface
    *   Return the file storage.
    */
   protected function getFileStorage() {
@@ -164,8 +164,8 @@ class TwigExtensionBase extends AbstractExtension {
   /**
    * Provides an interface defining an image style.
    *
-   * @return \Drupal\image\ImageStyleInterface
-   *   Return interface for image style.
+   * @return \Drupal\image\ImageStyleStorageInterface
+   *   Return the image style storage.
    */
   protected function getImageStyleStorage() {
     return $this->getEntityTypeManager()->getStorage('image_style');
