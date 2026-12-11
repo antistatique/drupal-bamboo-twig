@@ -13,7 +13,7 @@ class Security extends TwigExtensionBase {
   /**
    * List of all Twig functions.
    */
-  public function getFunctions() {
+  public function getFunctions(): array {
     return [
       new TwigFunction('bamboo_has_permission', $this->hasPermission(...)),
       new TwigFunction('bamboo_has_permissions', $this->hasPermissions(...)),

@@ -76,16 +76,22 @@ class AssetPerformanceTest extends RenderPerformanceTestBase {
    *   The Render function, its additional stylesheets and scripts.
    */
   public static function providerAssetsBudget(): array {
+    // Drupal 11.5 changed how assets are aggregated (aggregate_target, vendor
+    // libraries such as jQuery & once no longer preprocessed): the same
+    // libraries are now split in more files.
+    [$major, $minor] = explode('.', \Drupal::VERSION);
+    $aggregate_target = version_compare($major . '.' . $minor, '11.5', '>=');
+
     return [
       'bamboo_render_entity' => ['entity', 0, 0],
       'bamboo_render_field' => ['field', 0, 0],
       'bamboo_render_region' => ['region', 0, 0],
-      'bamboo_render_views' => ['views', 0, 0],
+      'bamboo_render_views' => ['views', $aggregate_target ? 1 : 0, 0],
       'bamboo_render_menu' => ['menu', 0, 0],
       'bamboo_render_image_style' => ['image_style', 0, 0],
       'bamboo_render_image_style with preprocess' => ['image_style_preprocess', 0, 0],
       // Forms attach their own JS libraries (eg. core/drupal.form).
-      'bamboo_render_form' => ['form', 0, 1],
+      'bamboo_render_form' => ['form', 0, $aggregate_target ? 4 : 1],
     ];
   }
 

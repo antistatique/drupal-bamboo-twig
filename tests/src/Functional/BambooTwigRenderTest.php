@@ -236,10 +236,11 @@ class BambooTwigRenderTest extends BambooTwigTestBase {
     $this->assertElementEmpty('.test-render div.render-entity-taxonomy-term-7');
     $this->assertElementEmpty('.test-render div.render-entity-taxonomy-term-7-link');
 
-    // Entity user full loaded.
-    $this->assertSession()->elementContains('css', '.test-render div.render-entity-user', 'Member for');
+    // Entity user full loaded. The "Member for" extra field is hidden by
+    // default since Drupal 11.5, so only assert the user template is rendered.
+    $this->assertSession()->elementExists('css', '.test-render div.render-entity-user article');
     // Entity user compact loaded.
-    $this->assertSession()->elementContains('css', '.test-render div.render-entity-user-compact', 'Member for');
+    $this->assertSession()->elementExists('css', '.test-render div.render-entity-user-compact article');
 
     $this->drupalGet('/fr/bamboo-twig-render');
 

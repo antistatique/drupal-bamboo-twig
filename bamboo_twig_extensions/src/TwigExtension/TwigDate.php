@@ -31,7 +31,7 @@ class TwigDate extends AbstractExtension {
   /**
    * List of all Twig functions.
    */
-  public function getFilters() {
+  public function getFilters(): array {
     return [
       new TwigFilter('bamboo_extensions_time_diff', $this->diff(...), ['needs_environment' => TRUE]),
     ];

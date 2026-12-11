@@ -13,7 +13,7 @@ class TwigArray extends AbstractExtension {
   /**
    * List of all Twig functions.
    */
-  public function getFilters() {
+  public function getFilters(): array {
     return [
       new TwigFilter('bamboo_extensions_shuffle', $this->shuffle(...)),
     ];

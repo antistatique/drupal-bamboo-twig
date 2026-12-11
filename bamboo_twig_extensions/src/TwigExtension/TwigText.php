@@ -14,7 +14,7 @@ class TwigText extends AbstractExtension {
   /**
    * List of all Twig functions.
    */
-  public function getFilters() {
+  public function getFilters(): array {
     return [
       new TwigFilter('bamboo_extensions_truncate', $this->truncate(...), ['needs_environment' => TRUE]),
     ];
